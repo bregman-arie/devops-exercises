@@ -46,6 +46,7 @@
 | Name           | Topic  | Objective & Instructions                                   | Solution                                                   | Comments |
 | -------------- | ------ | ---------------------------------------------------------- | ---------------------------------------------------------- | -------- |
 | Local Provider | Basics | [Exercise](exercises/terraform_local_provider/exercise.md) | [Solution](exercises/terraform_local_provider/solution.md) |          |
+| Module output contract | Testing | [Exercise](exercises/module_output_contract/exercise.md) | [Solution](exercises/module_output_contract/solution.md) | No cloud credentials |
 
 ### AWS
 
