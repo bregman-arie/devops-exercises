@@ -705,6 +705,48 @@ There is a service called `systemd-sysctl` that takes the content of /etc/sysctl
 No. Containers have their own /proc filesystem so any change to kernel parameters inside a container, are not affecting the host or other containers running on that host.
 </b></details>
 
+<details>
+<summary>What is the difference between `inotify` and `fanotify`?</summary><br><b>
+
+Both are Linux kernel subsystems that let user space subscribe to filesystem events, but they differ in scope, capabilities and required privileges.
+
+`inotify`:
+
+- Watches individual files and directories, each added explicitly with `inotify_add_watch`. It does not watch new subdirectories automatically, so recursive watching has to be implemented in user space.
+- Reports events by name: create, delete, modify, move, open, access, close and so on. For a watched directory it reports the names of affected children, but not the file descriptor of the object.
+- Is available to unprivileged users, bounded by `/proc/sys/fs/inotify/max_user_watches` and `max_user_instances`.
+- Cannot reliably catch events for files that were opened before the watch was established, and it is not designed for enforcing security policy.
+
+`fanotify`:
+
+- A newer and more powerful interface (`CONFIG_FANOTIFY`). It can monitor whole filesystems and mounts, and it provides the file descriptor of the object an event refers to, so user space can act on the real file identity instead of a name.
+- Supports permission events: the kernel can block an operation such as `open` or `access` until user space replies allow/deny. This makes it suitable for antivirus and file-access policy agents.
+- Provides notification classes such as `FAN_OPEN`, `FAN_ACCESS`, `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVE`, `FAN_CLOSE_WRITE`, and marks (inode, mount and filesystem marks) that can cover a whole tree recursively.
+- Permission events generally require `CAP_SYS_ADMIN` (root), which limits its use to privileged services.
+
+In short: `inotify` is a lightweight, per-path, unprivileged notification mechanism, while `fanotify` is mount/filesystem-wide, exposes object file descriptors and can block operations via permission events, which is why security software uses it and why it requires elevated privileges.
+</b></details>
+
+<details>
+<summary>How do newer kernel mechanisms such as Landlock LSM and unprivileged user namespaces enable sandboxing without root?</summary><br><b>
+
+Historically, confining a process required root or a setuid helper. Modern kernels add two complementary mechanisms that let an unprivileged process restrict itself.
+
+Unprivileged user namespaces (`CONFIG_USER_NS`):
+
+- A process creates a new user namespace (via `unshare(CLONE_NEWUSER)` or `clone`) and becomes "root" inside it by mapping its own UID to UID 0, without any privileges on the host.
+- Inside that namespace it can create further namespaces (mount, PID, network, UTS, IPC), mount filesystems it is permitted to (for example `overlayfs` or `tmpfs`) and obtain an isolated view, while the kernel still maps operations back to the caller's real, unprivileged identity on the host.
+- This is the foundation of rootless containers (Podman, rootless Docker, bubblewrap) and of `unshare -Ur`.
+
+Landlock LSM (`CONFIG_SECURITY_LANDLOCK`):
+
+- A stackable Linux Security Module that lets any thread, including unprivileged ones, build a sandbox for itself and its future children by progressively restricting access to filesystem objects and, in newer versions, to network ports for TCP `bind`/`connect`.
+- A process creates a ruleset, adds explicit allow rules (for example allow read on `/usr`, read-write on a single output directory), then enforces it with `landlock_restrict_self()`. The restrictions are inherited across `execve` and can only be tightened, never relaxed, so a sandboxed program can only lose privileges.
+- Because it needs no root and follows a "deny by default, allow explicitly" model, it is ideal for self-sandboxing a single application. It complements `seccomp` (which filters system calls) and namespaces (which isolate resources).
+
+Together they allow an application to confine itself without root: user namespaces provide isolated privileged views, Landlock enforces fine-grained, inherited permissions, and `seccomp` limits the set of available system calls.
+</b></details>
+
 <a name="questions-linux-ssh"></a>
 ### SSH
 
