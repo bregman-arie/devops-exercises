@@ -425,7 +425,7 @@ True.
 <summary>What happens when you run a Pod with kubectl?</summary><br><b>
 
 1. Kubectl sends a request to the API server (kube-apiserver) to create the Pod
-   1. In the the process the user gets authenticated and the request is being validated.
+   1. In the process the user gets authenticated and the request is being validated.
    2. etcd is being updated with the data
 2. The Scheduler detects that there is an unassigned Pod by monitoring the API server (kube-apiserver)
 3. The Scheduler chooses a node to assign the Pod to
@@ -2217,7 +2217,7 @@ One possible process would be as follows:
 1. You create a Kubernetes secret (but don't commit it)
 2. You encrypt it using some 3rd party project (.e.g kubeseal)
 3. You apply the seald/encrypted secret
-4. You commit the the sealed secret to Git
+4. You commit the sealed secret to Git
 5. You deploy an application that requires the secret and it can be automatically decrypted by using for example a Bitnami Sealed secrets controller
 </b></details>
 
