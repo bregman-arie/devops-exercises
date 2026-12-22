@@ -127,7 +127,7 @@ You can also run `k describe po POD_NAME`
 </b></details>
 
 <details>
-<summary>Run a Pod called "remo" with the the latest redis image and the label 'year=2017'</summary><br><b>
+<summary>Run a Pod called "remo" with the latest redis image and the label 'year=2017'</summary><br><b>
 
 `k run remo --image=redis:latest -l year=2017`
 </b></details>
