@@ -22,7 +22,7 @@
 2. zip the application, and make sure to not zip the parent folder, only the files together, like:
 
 ```
-\Parent - (exclude the folder itself from the the zip)
+\Parent - (exclude the folder itself from the zip)
 - file1 - (include in zip)
 - subfolder1 (include in zip)
 - file2 (include in zip)
