@@ -102,14 +102,14 @@ One thing to do about it, would be to use the built-in `fsmonitor` (filesystem m
 <img src="images/design/development/git_fsmonitor.png"/>
 </p>
 
-Next, you can try to enable `feature.manyFile` with `git config feature.manyFiles true`. This does two things:
+Next, you can try to enable `feature.manyFiles` with `git config feature.manyFiles true`. This does two things:
 
 1. Sets `index.version = 4` which enables path-prefix compression in the index
-2. Sets `core.untrackedCache=true` which by default is set to `keep`. The untracked cache is quite important concept. What it does is to record the mtime of all the files and directories in the working directory. This way, when time comes to iterate over all the files and directories, it can skip those whom mtime wasn't updated.
+2. Sets `core.untrackedCache=true` which by default is set to `keep`. The untracked cache is quite important concept. What it does is to record the mtime of all the files and directories in the working directory. This way, when time comes to iterate over all the files and directories, it can skip those whose mtime wasn't updated.
 
 Before enabling it, you might want to run `git update-index --test-untracked-cache` to test it out and make sure mtime operational on your system.
 
-Git also has the built-in `git-maintainence` command which optimizes Git repository so it's faster to run commands like `git add` or `git fatch` and also, the git repository takes less disk space. It's recommended to run this command periodically (e.g. each day).
+Git also has the built-in `git maintenance` command which optimizes Git repository so it's faster to run commands like `git add` or `git fetch` and also, the git repository takes less disk space. It's recommended to run this command periodically (e.g. each day).
 
 In addition, track only what is used/modified by developers - some repositories may include generated files that are required for the project to run properly (or support certain accessibility options), but not actually being modified by any way by the developers. In that case, tracking them is futile.
 In order to avoid populating those file in the working directory, one can use the `sparse checkout` feature of Git.
