@@ -3611,8 +3611,8 @@ where c.Customer_ID in (Select Customer_ID from cat_food);
 这些问题通常作为应聘者的一项家庭任务作为候选，可以将多个主题结合在一起。
 在下面，你可以找到一些场景问题：
 
-* [Elasticsearch & Kibana on AWS](scenarios/elk_kibana_aws.md)
+* [Elasticsearch & Kibana on AWS](topics/misc/elk_kibana_aws.md)
 * [Ansible, Minikube and Docker](scenarios/ansible_minikube_docker.md)
-* [Cloud Slack bot](scenarios/cloud_slack_bot.md)
-* [Writing Jenkins Scripts](scenarios/jenkins_scripts.md)
-* [Writing Jenkins Pipelines](scenarios/jenkins_pipelines.md)
+* [Cloud Slack bot](topics/cloud_slack_bot.md)
+* [Writing Jenkins Scripts](topics/jenkins_scripts.md)
+* [Writing Jenkins Pipelines](topics/jenkins_pipelines.md)
